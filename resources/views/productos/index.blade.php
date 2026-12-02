@@ -382,8 +382,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-create')">Cancelar</button>
-                <button type="submit" class="btn-primary">Crear Producto</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-create')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Crear Producto</button>
             </div>
         </form>
     </div>
@@ -481,8 +481,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">Cancelar</button>
-                <button type="submit" class="btn-primary">Actualizar Producto</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Guardar Cambios</button>
             </div>
         </form>
     </div>

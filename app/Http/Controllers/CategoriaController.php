@@ -25,8 +25,8 @@ class CategoriaController extends Controller
         ]);
 
         Categoria::create([
-            'nombre_categ'      => $r->nombre,
-            'detalles_categ' => $r->descripcion,
+            'nombre'      => $r->nombre,
+            'descripcion' => $r->descripcion,
         ]);
 
         return redirect()->back()

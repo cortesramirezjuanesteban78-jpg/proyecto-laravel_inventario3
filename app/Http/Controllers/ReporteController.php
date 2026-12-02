@@ -97,10 +97,29 @@ class ReporteController extends Controller
             ->orderByDesc('total_gastado')
             ->get();
 
+        $totalTransaccionesVentas = (int) DB::table('ventas')
+            ->whereYear('fecha_venta', $year)
+            ->where('estado', '!=', 'cancelada')
+            ->count();
+
+        $totalTransaccionesCompras = (int) DB::table('compras')
+            ->whereYear('fecha_compra', $year)
+            ->where('estado', '!=', 'cancelada')
+            ->count();
+
+        // Determinar si el reporte contiene datos en el período seleccionado
+        $tieneDatos = ($totalTransaccionesVentas > 0)
+            || ($totalTransaccionesCompras > 0)
+            || ($totalVentas > 0)
+            || ($totalCompras > 0)
+            || ($topProductos->isNotEmpty())
+            || ($comprasPorProveedor->isNotEmpty());
+
         return compact(
             'year', 'totalUsuarios', 'totalProductos', 'totalVentas', 'totalCompras',
             'ganancias', 'margenGanancia',
-            'meses', 'maxVenta', 'topProductos', 'productosStockBajo', 'comprasPorProveedor'
+            'meses', 'maxVenta', 'topProductos', 'productosStockBajo', 'comprasPorProveedor',
+            'tieneDatos', 'totalTransaccionesVentas', 'totalTransaccionesCompras'
         );
     }
 
@@ -125,6 +144,11 @@ class ReporteController extends Controller
         $year = (int) $r->get('year', now()->year);
         $data = $this->getReportData($year);
 
+        if (! $data['tieneDatos']) {
+            return redirect()->route('reportes.index', ['year' => $year])
+                ->with('error', "No se puede generar el reporte en PDF: No existen transacciones ni datos registrados para el año {$year}.");
+        }
+
         $pdf = Pdf::loadView('reportes.pdf', $data)
                   ->setPaper('a4', 'portrait')
                   ->setOption(['isHtml5ParserEnabled' => true, 'isRemoteEnabled' => true]);
@@ -140,6 +164,11 @@ class ReporteController extends Controller
         abort_if(auth()->user()->rol === 'cliente', 403, 'Acceso restringido para clientes.');
         $year = (int) $r->get('year', now()->year);
         $data = $this->getReportData($year);
+
+        if (! $data['tieneDatos']) {
+            return redirect()->route('reportes.index', ['year' => $year])
+                ->with('error', "No se puede generar el reporte en Excel: No existen transacciones ni datos registrados para el año {$year}.");
+        }
 
         $filename = "reporte_superfresco_{$year}.csv";
 

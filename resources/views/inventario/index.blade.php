@@ -351,8 +351,8 @@
                 <textarea name="observacion" rows="2" placeholder="Motivo del movimiento..."></textarea>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-mover')">Cancelar</button>
-                <button type="submit" class="btn-orange">Registrar</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-mover')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Registrar Movimiento</button>
             </div>
         </form>
     </div>

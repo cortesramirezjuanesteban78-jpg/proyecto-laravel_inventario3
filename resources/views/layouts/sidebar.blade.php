@@ -268,45 +268,74 @@
         }
 
         /* ── Botones Estándar Compartidos ── */
-        .btn-primary, .btn-purple {
+        .btn-primary, .btn-purple, .btn-teal {
             background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-500) 100%) !important;
-            color: #fff !important;
+            color: #ffffff !important;
             border: none !important;
-            padding: 0.6rem 1.3rem !important;
-            border-radius: 10px !important;
+            padding: 0.65rem 1.35rem !important;
+            border-radius: 12px !important;
             font-family: inherit !important;
             font-size: 0.88rem !important;
             font-weight: 700 !important;
             cursor: pointer !important;
             display: inline-flex !important;
             align-items: center !important;
-            gap: 0.45rem !important;
-            box-shadow: var(--shadow-glow) !important;
-            transition: all 0.25s ease !important;
+            justify-content: center !important;
+            gap: 0.5rem !important;
+            box-shadow: 0 4px 14px rgba(16, 111, 78, 0.28) !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
             text-decoration: none !important;
+            line-height: 1.2 !important;
         }
-        .btn-primary:hover, .btn-purple:hover {
+        .btn-primary:hover, .btn-purple:hover, .btn-teal:hover {
             transform: translateY(-2px) !important;
-            box-shadow: 0 6px 18px rgba(16, 111, 78, 0.35) !important;
+            box-shadow: 0 6px 20px rgba(16, 111, 78, 0.38) !important;
             filter: brightness(1.06) !important;
+        }
+        .btn-primary:active, .btn-purple:active, .btn-teal:active {
+            transform: translateY(0) !important;
+            box-shadow: 0 2px 8px rgba(16, 111, 78, 0.22) !important;
         }
 
         .btn-secondary {
             background: #ffffff !important;
-            color: var(--text-dark) !important;
-            border: 1.5px solid var(--border-subtle) !important;
-            padding: 0.55rem 1.1rem !important;
-            border-radius: 10px !important;
+            color: #475569 !important;
+            border: 1.5px solid #cbd5e1 !important;
+            padding: 0.62rem 1.25rem !important;
+            border-radius: 12px !important;
             font-family: inherit !important;
-            font-size: 0.87rem !important;
+            font-size: 0.88rem !important;
             font-weight: 700 !important;
             cursor: pointer !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.45rem !important;
             transition: all 0.2s ease !important;
             text-decoration: none !important;
+            line-height: 1.2 !important;
         }
         .btn-secondary:hover {
             background: #f8fafc !important;
-            border-color: #cbd5e1 !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05) !important;
+        }
+        .btn-secondary:active {
+            transform: translateY(0) !important;
+            box-shadow: none !important;
+        }
+
+        /* ── Pie de Modales Estandarizado ── */
+        .modal-footer {
+            display: flex !important;
+            gap: 0.85rem !important;
+            justify-content: flex-end !important;
+            align-items: center !important;
+            margin-top: 1.6rem !important;
+            padding-top: 1.25rem !important;
+            border-top: 1px solid #f1f5f9 !important;
         }
 
         /* ── Flash Messages ── */

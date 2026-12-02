@@ -173,8 +173,8 @@
         </div>
 
         <div class="btn-row">
-            <a href="{{ route('productos.index') }}" class="btn-secondary">← Cancelar</a>
-            <button type="submit" class="btn-primary">Actualizar Producto</button>
+            <a href="{{ route('productos.index') }}" class="btn-secondary">✕ Cancelar</a>
+            <button type="submit" class="btn-primary">✓ Guardar Cambios</button>
         </div>
 
     </form>

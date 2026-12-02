@@ -10,20 +10,21 @@
 
 @push('styles')
 <style>
-    .btn-primary {
+    .btn-primary, .btn-teal {
         background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-500) 100%);
-        color: #fff; border: none; padding: .6rem 1.25rem;
-        border-radius: 10px; font-family: inherit; font-size: .88rem; font-weight: 700;
-        cursor: pointer; display: inline-flex; align-items: center; gap: .45rem;
-        box-shadow: var(--shadow-glow); transition: all .25s ease;
+        color: #fff; border: none; padding: .65rem 1.35rem;
+        border-radius: 12px; font-family: inherit; font-size: .88rem; font-weight: 700;
+        cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        box-shadow: 0 4px 14px rgba(16,111,78,.28); transition: all .25s ease;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(16,111,78,.35); }
+    .btn-primary:hover, .btn-teal:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(16,111,78,.35); filter: brightness(1.05); }
     .btn-secondary {
-        padding: .55rem 1.15rem; border-radius: 10px; border: 1.5px solid var(--border-subtle);
-        background: #fff; font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; color: var(--text-dark);
+        padding: .62rem 1.25rem; border-radius: 12px; border: 1.5px solid var(--border-subtle);
+        background: #fff; font-family: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; color: #475569;
+        display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
         transition: all .2s;
     }
-    .btn-secondary:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; color: #0f172a; transform: translateY(-1px); }
 
     .stats-row { display: flex; gap: 1.2rem; margin-bottom: 2rem; }
     .stat-card {
@@ -64,15 +65,30 @@
         border-color: #159c6c; box-shadow: 0 0 0 3px rgba(21,156,108,.15);
     }
 
+    .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
     thead th {
         background: #f8fafc; color: var(--text-muted); font-weight: 700;
         font-size: .78rem; text-transform: uppercase; letter-spacing: .06em;
-        padding: .85rem 1.2rem; text-align: left; border-bottom: 1px solid var(--border-subtle);
+        padding: .95rem 1.15rem; text-align: left; border-bottom: 1px solid var(--border-subtle);
+        white-space: nowrap;
     }
     tbody tr { border-bottom: 1px solid var(--border-subtle); transition: background .15s; }
     tbody tr:hover { background: #f8fafc; }
-    tbody td { padding: .85rem 1.2rem; font-size: .9rem; color: var(--text-dark); vertical-align: middle; }
+    tbody td { padding: .95rem 1.15rem; font-size: .9rem; color: var(--text-dark); vertical-align: middle; }
+
+    /* Column Alignment & Symmetry */
+    .col-id { text-align: center !important; width: 55px; }
+    .col-prov { min-width: 180px; }
+    .col-doc { min-width: 125px; white-space: nowrap; }
+    .col-tel { min-width: 115px; white-space: nowrap; }
+    .col-mail { min-width: 160px; }
+    .col-dir { min-width: 160px; max-width: 230px; word-break: break-word; }
+    .col-status { text-align: center !important; width: 125px; white-space: nowrap; }
+    .col-actions { text-align: center !important; width: 135px; white-space: nowrap; }
+
+    .font-bold { font-weight: 700; }
+    .text-muted { color: var(--text-muted); }
 
     .prov-cell { display: flex; align-items: center; gap: .75rem; }
     .prov-icon {
@@ -83,11 +99,53 @@
     }
     .prov-name { font-weight: 700; color: var(--text-dark); }
 
-    .badge { padding: .25rem .75rem; border-radius: 20px; font-size: .76rem; font-weight: 700; }
-    .badge-activo   { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .badge-inactivo { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+    /* Centered, Modern, Symmetrical Badges */
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.42rem;
+        padding: .35rem .85rem;
+        border-radius: 20px;
+        font-size: .78rem;
+        font-weight: 700;
+        white-space: nowrap;
+        line-height: 1;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+    }
+    .badge-activo {
+        background: #ecfdf5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+    }
+    .badge-activo .badge-dot {
+        background: #10b981;
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+    .badge-inactivo {
+        background: #fff1f2;
+        color: #9f1239;
+        border: 1px solid #fecdd3;
+    }
+    .badge-inactivo .badge-dot {
+        background: #f43f5e;
+        box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.2);
+    }
 
-    .actions { display: flex; align-items: center; gap: .45rem; }
+    /* Actions Centering */
+    .actions {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .45rem;
+    }
     .btn-icon {
         width: 32px; height: 32px; border-radius: 8px; border: none; cursor: pointer;
         display: inline-flex; align-items: center; justify-content: center;
@@ -155,72 +213,74 @@
             <input type="text" id="search-input" placeholder="🔍 Buscar proveedor..." onkeyup="filterTable()">
         </div>
     </div>
-    <table id="provs-table">
-        <thead>
+    <div class="table-wrap">
+        <table id="provs-table">
+            <thead>
+                <tr>
+                    <th class="col-id">#</th>
+                    <th class="col-prov">Proveedor</th>
+                    <th class="col-doc">Documento</th>
+                    <th class="col-tel">Teléfono</th>
+                    <th class="col-mail">Correo</th>
+                    <th class="col-dir">Dirección</th>
+                    <th class="col-status">Estado</th>
+                    <th class="col-actions">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($proveedores as $prov)
             <tr>
-                <th>#</th>
-                <th>Proveedor</th>
-                <th>Documento</th>
-                <th>Teléfono</th>
-                <th>Correo</th>
-                <th>Dirección</th>
-                <th>Estado</th>
-                <th>Acciones</th>
+                <td class="col-id font-bold text-muted">{{ $prov->id_proveedor }}</td>
+                <td class="col-prov">
+                    <div class="prov-cell">
+                        <div class="prov-icon">🚚</div>
+                        <div class="prov-name">{{ $prov->nombre }}</div>
+                    </div>
+                </td>
+                <td class="col-doc">{{ $prov->documento ?? '—' }}</td>
+                <td class="col-tel">{{ $prov->telefono ?? '—' }}</td>
+                <td class="col-mail">{{ $prov->correo ?? '—' }}</td>
+                <td class="col-dir" title="{{ $prov->direccion }}">{{ \Illuminate\Support\Str::limit($prov->direccion ?? '—', 35) }}</td>
+                <td class="col-status">
+                    @if($prov->estado)
+                        <span class="badge badge-activo"><span class="badge-dot"></span> Activo</span>
+                    @else
+                        <span class="badge badge-inactivo"><span class="badge-dot"></span> Inactivo</span>
+                    @endif
+                </td>
+                <td class="col-actions">
+                    <div class="actions">
+                        <button class="btn-icon blue" title="Editar"
+                            onclick="openEditModal(
+                                {{ $prov->id_proveedor }},
+                                '{{ addslashes($prov->nombre) }}',
+                                '{{ addslashes($prov->documento ?? '') }}',
+                                '{{ addslashes($prov->telefono ?? '') }}',
+                                '{{ addslashes($prov->correo ?? '') }}',
+                                '{{ addslashes($prov->direccion ?? '') }}'
+                            )">✏️</button>
+                        <form method="POST" action="{{ route('proveedores.toggle', $prov->id_proveedor) }}" style="display:inline">
+                            @csrf
+                            <button type="submit" class="btn-icon yellow" title="{{ $prov->estado ? 'Desactivar' : 'Activar' }}">
+                                {{ $prov->estado ? '🔒' : '🔓' }}
+                            </button>
+                        </form>
+                        <form method="POST" action="{{ route('proveedores.destroy', $prov->id_proveedor) }}" style="display:inline"
+                              onsubmit="return confirm('¿Eliminar este proveedor?')">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="btn-icon red" title="Eliminar">🗑️</button>
+                        </form>
+                    </div>
+                </td>
             </tr>
-        </thead>
-        <tbody>
-        @forelse($proveedores as $prov)
-        <tr>
-            <td>{{ $prov->id_proveedor }}</td>
-            <td>
-                <div class="prov-cell">
-                    <div class="prov-icon">🚚</div>
-                    <div class="prov-name">{{ $prov->nombre }}</div>
-                </div>
-            </td>
-            <td>{{ $prov->documento ?? '—' }}</td>
-            <td>{{ $prov->telefono ?? '—' }}</td>
-            <td>{{ $prov->correo ?? '—' }}</td>
-            <td>{{ \Illuminate\Support\Str::limit($prov->direccion ?? '—', 30) }}</td>
-            <td>
-                @if($prov->estado)
-                    <span class="badge badge-activo">• Activo</span>
-                @else
-                    <span class="badge badge-inactivo">• Inactivo</span>
-                @endif
-            </td>
-            <td>
-                <div class="actions">
-                    <button class="btn-icon blue" title="Editar"
-                        onclick="openEditModal(
-                            {{ $prov->id_proveedor }},
-                            '{{ addslashes($prov->nombre) }}',
-                            '{{ addslashes($prov->documento ?? '') }}',
-                            '{{ addslashes($prov->telefono ?? '') }}',
-                            '{{ addslashes($prov->correo ?? '') }}',
-                            '{{ addslashes($prov->direccion ?? '') }}'
-                        )">✏️</button>
-                    <form method="POST" action="{{ route('proveedores.toggle', $prov->id_proveedor) }}" style="display:inline">
-                        @csrf
-                        <button type="submit" class="btn-icon yellow" title="{{ $prov->estado ? 'Desactivar' : 'Activar' }}">
-                            {{ $prov->estado ? '🔒' : '🔓' }}
-                        </button>
-                    </form>
-                    <form method="POST" action="{{ route('proveedores.destroy', $prov->id_proveedor) }}" style="display:inline"
-                          onsubmit="return confirm('¿Eliminar este proveedor?')">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="btn-icon red" title="Eliminar">🗑️</button>
-                    </form>
-                </div>
-            </td>
-        </tr>
-        @empty
-        <tr>
-            <td colspan="8" style="text-align:center;padding:2rem;color:#9ca3af;">No hay proveedores registrados.</td>
-        </tr>
-        @endforelse
-        </tbody>
-    </table>
+            @empty
+            <tr>
+                <td colspan="8" style="text-align:center;padding:2rem;color:#9ca3af;">No hay proveedores registrados.</td>
+            </tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
     @if($proveedores->hasPages())
     <div class="pag-wrap">{{ $proveedores->links() }}</div>
     @endif
@@ -256,8 +316,8 @@
                 <input type="text" name="direccion">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-create')">Cancelar</button>
-                <button type="submit" class="btn-teal">Crear Proveedor</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-create')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Guardar Proveedor</button>
             </div>
         </form>
     </div>
@@ -293,8 +353,8 @@
                 <input type="text" name="direccion" id="e-direccion">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">Cancelar</button>
-                <button type="submit" class="btn-teal">Actualizar</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Guardar Cambios</button>
             </div>
         </form>
     </div>

@@ -15,12 +15,21 @@
             @endfor
         </select>
     </form>
-    <a href="{{ route('reportes.pdf', ['year' => $year]) }}" class="btn-export-pdf" title="Descargar informe completo en formato PDF">
-        📄 Exportar PDF
-    </a>
-    <a href="{{ route('reportes.excel', ['year' => $year]) }}" class="btn-export-excel" title="Descargar informe en hoja de cálculo Excel">
-        📊 Exportar Excel
-    </a>
+    @if($tieneDatos)
+        <a href="{{ route('reportes.pdf', ['year' => $year]) }}" class="btn-export-pdf" title="Descargar informe completo en formato PDF">
+            📄 Exportar PDF
+        </a>
+        <a href="{{ route('reportes.excel', ['year' => $year]) }}" class="btn-export-excel" title="Descargar informe en hoja de cálculo Excel">
+            📊 Exportar Excel
+        </a>
+    @else
+        <button type="button" class="btn-export-disabled" title="No se puede generar el reporte: No hay datos para el año {{ $year }}" onclick="alert('No se puede generar el reporte en PDF porque no existen ventas ni compras registradas para el año {{ $year }}.')">
+            📄 Exportar PDF
+        </button>
+        <button type="button" class="btn-export-disabled" title="No se puede generar el reporte: No hay datos para el año {{ $year }}" onclick="alert('No se puede generar el reporte en Excel porque no existen ventas ni compras registradas para el año {{ $year }}.')">
+            📊 Exportar Excel
+        </button>
+    @endif
 </div>
 @endsection
 
@@ -45,6 +54,22 @@
     }
     .btn-export-excel:hover {
         transform: translateY(-2px); box-shadow: 0 6px 16px rgba(21,156,108,.38); color: #fff;
+    }
+    .btn-export-disabled {
+        background: #f1f5f9;
+        color: #94a3b8;
+        border: 1.5px solid #cbd5e1;
+        padding: .48rem 1rem;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: .84rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        cursor: not-allowed;
+        box-shadow: none;
+        opacity: 0.75;
     }
 
     .stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; margin-bottom: 2rem; }
@@ -222,6 +247,18 @@
 @endpush
 
 @section('content')
+
+@if(!$tieneDatos)
+<div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 1.5px solid #fde68a; border-left: 5px solid #d97706; border-radius: 16px; padding: 1.2rem 1.6rem; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; box-shadow: 0 4px 14px rgba(217,119,6,0.12);">
+    <div style="font-size: 2rem; flex-shrink: 0;">⚠️</div>
+    <div style="flex: 1;">
+        <h4 style="margin: 0 0 0.25rem 0; color: #92400e; font-size: 1.02rem; font-weight: 800;">Reporte sin datos para el año {{ $year }}</h4>
+        <p style="margin: 0; color: #b45309; font-size: 0.88rem; line-height: 1.45;">
+            No se han registrado transacciones de ventas ni compras en este período. <strong>La exportación en PDF y Excel está deshabilitada</strong> para evitar generar documentos vacíos.
+        </p>
+    </div>
+</div>
+@endif
 
 {{-- Ganancias Banner --}}
 <div class="ganancias-banner">

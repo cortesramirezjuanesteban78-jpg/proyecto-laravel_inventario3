@@ -195,8 +195,8 @@
                 <textarea name="descripcion" rows="2" placeholder="Descripción opcional..."></textarea>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-create')">Cancelar</button>
-                <button type="submit" class="btn-primary">Crear Categoría</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-create')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Crear Categoría</button>
             </div>
         </form>
     </div>
@@ -218,8 +218,8 @@
                 <textarea name="descripcion" id="edit-descripcion" rows="2"></textarea>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">Cancelar</button>
-                <button type="submit" class="btn-primary">Actualizar</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Guardar Cambios</button>
             </div>
         </form>
     </div>

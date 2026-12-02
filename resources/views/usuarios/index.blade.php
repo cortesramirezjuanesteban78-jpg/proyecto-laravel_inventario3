@@ -251,6 +251,21 @@
     .badge-cliente  { background: #fffbeb; color: #b45309; border: 1px solid #fef3c7; }
     .badge-activo   { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .badge-inactivo { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+    .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+        flex-shrink: 0;
+    }
+    .badge-activo .badge-dot {
+        background: #10b981;
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+    .badge-inactivo .badge-dot {
+        background: #f43f5e;
+        box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.2);
+    }
 
     /* Botones de Asignación Rápida de Rol por el Administrador */
     .btn-role-action {
@@ -486,19 +501,19 @@
     <table id="users-table">
         <thead>
             <tr>
-                <th>#</th>
+                <th style="text-align: center; width: 55px;">#</th>
                 <th>Usuario</th>
                 <th>Contacto</th>
                 <th>Rol Actual</th>
                 <th>Decisión de Rol (Admin)</th>
-                <th>Estado</th>
-                <th>Acciones</th>
+                <th style="text-align: center; width: 120px;">Estado</th>
+                <th style="text-align: center; width: 135px;">Acciones</th>
             </tr>
         </thead>
         <tbody>
         @forelse($usuarios as $u)
         <tr>
-            <td>{{ $u->id_usuario }}</td>
+            <td style="text-align: center; font-weight: 700; color: var(--text-muted);">{{ $u->id_usuario }}</td>
             <td>
                 <div class="user-cell">
                     <div class="avatar-sm {{ $u->rol }}">
@@ -552,15 +567,15 @@
                     </span>
                 @endif
             </td>
-            <td>
+            <td style="text-align: center;">
                 @if($u->estado)
-                    <span class="badge badge-activo">• Activo</span>
+                    <span class="badge badge-activo"><span class="badge-dot"></span> Activo</span>
                 @else
-                    <span class="badge badge-inactivo">• Inactivo</span>
+                    <span class="badge badge-inactivo"><span class="badge-dot"></span> Inactivo</span>
                 @endif
             </td>
-            <td>
-                <div class="actions">
+            <td style="text-align: center;">
+                <div class="actions" style="justify-content: center;">
                     {{-- Editar completo en Modal --}}
                     <button class="btn-icon blue" title="Editar datos y contraseña"
                         onclick="openEditModal(
@@ -652,8 +667,8 @@
                 <input type="password" name="password" required minlength="6" placeholder="Mínimo 6 caracteres">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-create')">Cancelar</button>
-                <button type="submit" class="btn-primary">Crear Cuenta</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-create')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Crear Cuenta</button>
             </div>
         </form>
     </div>
@@ -701,8 +716,8 @@
                 <input type="password" name="password" minlength="6" placeholder="Dejar en blanco si no cambia">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">Cancelar</button>
-                <button type="submit" class="btn-primary">Guardar Cambios</button>
+                <button type="button" class="btn-secondary" onclick="closeModal('modal-edit')">✕ Cancelar</button>
+                <button type="submit" class="btn-primary">✓ Guardar Cambios</button>
             </div>
         </form>
     </div>
